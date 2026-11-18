@@ -1,0 +1,18 @@
+{
+  "slug": "demo-artist",
+  "name": "Demo Artist",
+  "kind": "artist",
+  "timezone": "America/Chicago",
+  "handles": {"instagram": "@demoartist_example", "tiktok": "@demoartist_example", "youtube": "@DemoArtistExample"},
+  "platforms": ["instagram", "tiktok", "youtube"],
+  "content_types": ["original", "live", "studio"],
+  "caps": {"instagram": 1, "tiktok": 1, "youtube": 1},
+  "voice": {
+    "notes": ["First person, warm, a little wry.", "Name the song once; no hashtag walls.", "One line, no more than two sentences."],
+    "avoid": ["banger", "link in bio", "viral"]
+  },
+  "timing": {"windows": [["11:30", "13:00"], ["18:00", "21:30"]], "quiet_hours": ["23:00", "08:00"], "min_gap_minutes": 180, "horizon_days": 7},
+  "publisher": {"default": "dry_run", "routes": {}, "zernio": {"accounts": {"instagram": null, "tiktok": null}}},
+  "model": {"provider": "fake", "id": "claude-sonnet-5-5"},
+  "recycle": {"min_days_since_last_run": 21, "per_platform_per_week": 1}
+}

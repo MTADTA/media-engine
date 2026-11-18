@@ -1,0 +1,18 @@
+{
+  "slug": "demo-brand",
+  "name": "Northwind Amp Works (demo)",
+  "kind": "brand",
+  "timezone": "Europe/London",
+  "handles": {"instagram": "@northwind_amps_example", "youtube": "@NorthwindAmpsExample"},
+  "platforms": ["instagram", "youtube"],
+  "content_types": ["product", "tutorial", "behind_the_scenes"],
+  "caps": {"instagram": 2, "youtube": 1},
+  "voice": {
+    "notes": ["Plain and specific: say what the gear does.", "Credit the player when one is shown.", "No superlatives we cannot back up."],
+    "avoid": ["best ever", "game changer", "insane"]
+  },
+  "timing": {"windows": [["09:00", "10:30"], ["17:00", "19:00"]], "quiet_hours": ["22:00", "07:00"], "min_gap_minutes": 120, "horizon_days": 5},
+  "publisher": {"default": "dry_run"},
+  "model": {"provider": "fake"},
+  "recycle": {"min_days_since_last_run": 30, "per_platform_per_week": 1}
+}

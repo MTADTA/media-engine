@@ -1,0 +1,7 @@
+/* Deliberately minimal: a tiny reset only. The design pass replaces this file. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.4; }
+img, video { display: block; max-width: 100%; max-height: 60vh; }
+textarea { width: 100%; font: inherit; }
+button { font: inherit; }
+[hidden] { display: none !important; }

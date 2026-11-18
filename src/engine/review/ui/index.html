@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="engine-token" content="{{TOKEN}}">
+  <title>{{TITLE}} · Review</title>
+  <link rel="stylesheet" href="/static/reset.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>{{TITLE}}: review</h1>
+    <p>Brand: <strong>{{BRAND}}</strong> (<code>{{SLUG}}</code>)</p>
+    <p>A Yes approves exactly what is shown: this media, these words, these platforms, this time. Any change needs a new Yes.</p>
+  </header>
+  <main>
+    <section aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Queue</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ol id="queue"></ol>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li>
+      <article>
+        <h3 data-slot="title"></h3>
+        <dl>
+          <dt>Status</dt><dd data-slot="status"></dd>
+          <dt>Type</dt><dd data-slot="content_type"></dd>
+          <dt>Platforms</dt><dd data-slot="platforms"></dd>
+          <dt>Scheduled</dt><dd data-slot="scheduled_at"></dd>
+          <dt>Package</dt><dd><code data-slot="digest"></code></dd>
+        </dl>
+        <video data-slot="video" controls muted playsinline preload="metadata" hidden></video>
+        <p data-slot="placeholder" hidden>No media file (JSON-only item).</p>
+        <form>
+          <p>
+            <label>Caption<br><textarea name="caption" rows="3" cols="50"></textarea></label><br>
+            <button type="button" data-action="caption">Save caption</button>
+          </p>
+          <p>
+            <label>Notes<br><textarea name="notes" rows="2" cols="50"></textarea></label>
+          </p>
+          <p>
+            <button type="button" data-decision="yes">Yes</button>
+            <button type="button" data-decision="change">Change</button>
+            <button type="button" data-decision="no">No</button>
+          </p>
+        </form>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
