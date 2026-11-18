@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+# Per-brand runtime data (ledger, items, reviews, metrics) never leaves the machine.
+brands/*/data/
+# Generated demo clips (scripts/make_demo_media.py)
+brands/*/inbox/*.mp4
+.DS_Store
