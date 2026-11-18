@@ -57,6 +57,7 @@ class ReviewServerTests(HomeCase):
         self.assertIn(self.server.token, page)
         self.assertIn("default-src 'self'", r.getheader('Content-Security-Policy'))
         self.assertEqual(r.getheader('X-Frame-Options'), 'DENY')
+        self.assertIn("media-src 'self' blob:", r.getheader('Content-Security-Policy'))   # app.js plays blob: URLs
         self.assertEqual(self.req('GET', '/static/app.js', token=False)[0], 200)
 
     def test_api_needs_token(self):

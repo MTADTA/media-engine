@@ -7,6 +7,7 @@ fallbacks (``fallbacks="default"``); set ``fallbacks=None`` to turn that off.
 """
 import json
 
+from engine import PRODUCT_NAME
 from engine.brand import DEFAULT_MODEL
 from engine.keys import KeyUnavailable, get_key, service_name
 
@@ -36,7 +37,7 @@ def _client(api_key):
     try:
         import anthropic
     except ImportError:
-        raise RuntimeError("Install the optional extra: pip install 'engine[anthropic]'") from None
+        raise RuntimeError(f"Install the optional extra: pip install '{PRODUCT_NAME}[anthropic]'") from None
     return anthropic.Anthropic(api_key=api_key)
 
 

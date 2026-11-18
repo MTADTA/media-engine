@@ -130,9 +130,12 @@ are patched to fail. The review-server tests use an ephemeral loopback port.
 
 ## Renaming
 
-Change `PRODUCT_NAME` / `PRODUCT_TITLE` in `src/engine/__init__.py` (the user agent, page title and Keychain
-service names derive from it). If you also rename the import package, change `name` in
-`pyproject.toml` and move `src/engine/`.
+Change `PRODUCT_NAME` / `PRODUCT_TITLE` in `src/engine/__init__.py`. Derived from it: the user agent,
+page title, the `<NAME>_HOME` environment variable, the install hint, and the Keychain service names
+(`<name>-zernio`, `<name>-anthropic`). Renaming therefore means re-adding existing Keychain keys under the
+new service names. If you also rename the import package, change `name` and `[project.scripts]` in
+`pyproject.toml` and move `src/engine/`. (The PyPI name `engine` is almost certainly taken; pick the real
+name before publishing.)
 
 ## License
 

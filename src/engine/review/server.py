@@ -28,7 +28,7 @@ UI = resources.files('engine.review')/'ui'
 STATIC = {'/static/app.js': ('app.js', 'text/javascript; charset=utf-8'),
           '/static/reset.css': ('reset.css', 'text/css; charset=utf-8')}
 MAX_BODY = 65536
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; "
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; img-src 'self'; "
        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
 
 

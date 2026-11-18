@@ -125,7 +125,7 @@ def cmd_recycle(args):
 def build_parser():
     p = argparse.ArgumentParser(prog=PRODUCT_NAME, description='Multi-brand media engine (stdlib core).')
     p.add_argument('--version', action='version', version=f'{PRODUCT_NAME} {__version__}')
-    p.add_argument('--home', help='Folder holding brands/ (default: $ENGINE_HOME or the current folder)')
+    p.add_argument('--home', help=f'Folder holding brands/ (default: ${brand_mod.HOME_ENV} or the current folder)')
     sub = p.add_subparsers(dest='command', required=True)
 
     def with_brand(name, func, help_text):

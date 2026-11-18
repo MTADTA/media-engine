@@ -1,6 +1,6 @@
 """Brand configuration and per-brand data directories.
 
-Layout (``home`` defaults to $ENGINE_HOME, else the current directory)::
+Layout (``home`` defaults to $<PRODUCT>_HOME (ENGINE_HOME), else the current directory)::
 
     <home>/brands/<slug>/brand.json   configuration (committed)
     <home>/brands/<slug>/inbox/       source media + optional JSON sidecars
@@ -16,6 +16,10 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from engine import PRODUCT_NAME
+
+HOME_ENV = PRODUCT_NAME.upper().replace('-', '_')+'_HOME'
+
 SLUG_RE = re.compile(r'^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$')
 PLATFORMS = ('instagram', 'tiktok', 'youtube', 'facebook', 'threads')
 DEFAULT_MODEL = 'claude-sonnet-5-5'
@@ -29,7 +33,7 @@ class BrandError(ValueError):
 
 
 def home(path=None):
-    return Path(path or os.environ.get('ENGINE_HOME') or Path.cwd()).resolve()
+    return Path(path or os.environ.get(HOME_ENV) or Path.cwd()).resolve()
 
 
 def check_slug(slug):
