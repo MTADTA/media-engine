@@ -1,24 +1,24 @@
-# engine: a multi-brand media engine
+# media-engine: a multi-brand media engine
 
-> Working name. The product name is undecided; it lives in one place (`src/engine/__init__.py`).
-
-`engine` takes short-form media from an inbox to scheduled posts and back again, for any
+`media-engine` takes short-form media from an inbox to scheduled posts and back again, for any
 number of **artists and brands** side by side:
 
 **ingest → caption → plan → review → publish → measure → recycle**
 
 It is built around two promises:
 
-1. **Nothing posts by accident.** Every brand starts with its posting hold ON, every daily cap at 0,
-   and every route set to a dry run. A live send needs the hold cleared *and* an explicit `--live`.
+1. **Nothing posts by accident.** A new brand defaults to its posting hold ON, every daily cap at 0
+   and every route a dry run. A live send needs the hold cleared *and* an explicit `--live`. The two
+   demo brands set small caps so the planner has something to schedule, and still cannot post.
 2. **A Yes means exactly what you saw.** Approval is bound to a hash of the exact package
    (media bytes, caption words, platforms, time). Change one word and the Yes no longer counts.
 
-The core is Python ≥ 3.10, standard library only. The Claude adapter is an optional extra.
+The core is Python ≥ 3.10, standard library only. The Claude adapter is an optional extra. The
+command is `media-engine`; the import package is `engine`.
 
 **How it was made.** I design, direct, test and decide what ships; AI coding agents write most of
-the code. This repository is a small public extraction of a private system I run for my own
-channels. It was ported in one sitting, which is why the history is short. The private system,
+the code. This repository is a small public extraction of a private system I run for the
+channels I manage. It was ported in one sitting, which is why the history is short. The private system,
 its data and its accounts are not here.
 
 **What you need to supply.** Nothing for the demo: two fictional brands ship with it and every
@@ -82,31 +82,31 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -e .                    # stdlib only; add '.[anthropic]' for Claude
 python3 scripts/make_demo_media.py  # optional: 3 s 9:16 test clips (needs ffmpeg)
 
-engine brands
-engine ingest  --brand demo-artist          # index inbox + draft captions (fake model)
-engine plan    --brand demo-artist          # suggest times in the brand's timezone
-engine review  --brand demo-artist          # open the printed 127.0.0.1 URL; Yes / Change / No
-engine publish --brand demo-artist          # dry run: writes data/dry-run/*.json, sends nothing
-engine hold    --brand demo-artist          # posting_held: true (the default)
-engine metrics --brand demo-artist add --platform instagram --item <id> \
-               --published 2026-11-20T01:30:00Z --read-at 2026-11-23T01:30:00Z --views 1200 --shares 14
-engine metrics --brand demo-artist report   # winner labels
-engine taste   --brand demo-artist          # data/taste-guide.md
-engine recycle --brand demo-artist --item <id>
+media-engine brands
+media-engine ingest  --brand demo-artist          # index inbox + draft captions (fake model)
+media-engine plan    --brand demo-artist          # suggest times in the brand's timezone
+media-engine review  --brand demo-artist          # open the printed 127.0.0.1 URL; Yes / Change / No
+media-engine publish --brand demo-artist          # dry run: writes data/dry-run/*.json, sends nothing
+media-engine hold    --brand demo-artist          # posting_held: true (the default)
+media-engine metrics --brand demo-artist add --platform instagram --item <id> \
+                     --published 2026-11-20T01:30:00Z --read-at 2026-11-23T01:30:00Z --views 1200 --shares 14
+media-engine metrics --brand demo-artist report   # winner labels
+media-engine taste   --brand demo-artist          # data/taste-guide.md
+media-engine recycle --brand demo-artist --item <id>
 ```
 
 Without `pip install`, run any command as `PYTHONPATH=src python3 -m engine ...`.
-Set `ENGINE_HOME` (or `--home`) to keep brands somewhere else.
+Set `MEDIA_ENGINE_HOME` (or `--home`) to keep brands somewhere else.
 
 ### Going live (deliberately awkward)
 
 1. Set `caps` above 0 for the platform in `brand.json`.
 2. Route the platform to Zernio and add the account ID:
    `"publisher": {"routes": {"instagram": "zernio"}, "zernio": {"accounts": {"instagram": "<id>"}}}`.
-3. Provide the key as `ZERNIO_API_KEY`, or in the macOS Keychain item `engine-zernio`.
+3. Provide the key as `ZERNIO_API_KEY`, or in the macOS Keychain item `media-engine-zernio`.
    Keys are never written to files.
-4. `engine hold --brand <slug> clear --reason "<who said go, and why>"`.
-5. `engine publish --brand <slug> --live`.
+4. `media-engine hold --brand <slug> clear --reason "<who said go, and why>"`.
+5. `media-engine publish --brand <slug> --live`.
 
 Before any request, `ZernioPublisher.submit` checks `live=True`, the hold, breakers, the daily
 cap, and the approval (re-hashing the media). Then it reserves a ledger attempt. A timeout is
@@ -115,8 +115,9 @@ recorded as `unknown` and blocks retries until it is reconciled.
 ### Using Claude for captions
 
 Set `"model": {"provider": "anthropic", "id": "claude-sonnet-5-5"}` in `brand.json`, install
-`.[anthropic]`, and provide `ANTHROPIC_API_KEY` (or Keychain item `engine-anthropic`).
-Requests opt into server-side refusal fallbacks.
+`.[anthropic]`, and provide `ANTHROPIC_API_KEY` (or Keychain item `media-engine-anthropic`).
+Requests opt into server-side refusal fallbacks. The adapter has only been run against scripted
+fakes, never the real service, and the minimum SDK version in `pyproject.toml` is an untested guess.
 
 ## Tests
 
@@ -125,8 +126,10 @@ python3 -m unittest discover -s tests -t .
 python3 scripts/check_clean.py     # fails on private identifiers, local paths, key-like strings
 ```
 
-The suite is 119 unit tests (standard-library `unittest`), and a GitHub Actions workflow runs both
-commands on Python 3.10, 3.12 and 3.13. The tests never touch the network: `urllib`, socket
+The suite is 120 unit tests (standard-library `unittest`). I have run it on macOS with Python 3.11
+and 3.15. A GitHub Actions workflow is set up to run both commands on Linux with Python 3.10 to
+3.13; it had not run yet when this was written. Both commands also work in a downloaded ZIP with no
+git: the checker then skips the virtualenv, caches, build output and per-brand data itself. The tests never touch the network: `urllib`, socket
 connections and the Zernio transport are patched to fail. The review-server tests use an ephemeral
 loopback port. The live Zernio and Anthropic paths are covered only against scripted fakes; the
 suite does not exercise the real services.
@@ -148,9 +151,7 @@ suite does not exercise the real services.
 Change `PRODUCT_NAME` / `PRODUCT_TITLE` in `src/engine/__init__.py`. Derived from it: the user agent,
 page title, the `<NAME>_HOME` environment variable, the install hint, and the Keychain service names
 (`<name>-zernio`, `<name>-anthropic`). Renaming therefore means re-adding existing Keychain keys under the
-new service names. If you also rename the import package, change `name` and `[project.scripts]` in
-`pyproject.toml` and move `src/engine/`. (The PyPI name `engine` is almost certainly taken; pick the real
-name before publishing.)
+new service names. The command and distribution name are set in `pyproject.toml`.
 
 ## License
 

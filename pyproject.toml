@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-# Product name is undecided; the import package stays `engine`. Display name: src/engine/__init__.py.
-name = "engine"
+# Distribution and command are `media-engine`; the import package is `engine`.
+name = "media-engine"
 version = "0.1.0"
 description = "A multi-brand media engine for artists and brands: ingest, caption, review, plan, publish, measure, recycle."
 readme = "README.md"
@@ -16,7 +16,7 @@ dependencies = []   # the core is standard library only
 anthropic = ["anthropic>=0.70"]
 
 [project.scripts]
-engine = "engine.cli:main"
+media-engine = "engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

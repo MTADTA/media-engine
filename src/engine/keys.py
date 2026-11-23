@@ -2,7 +2,7 @@
 
 Lookup order: the named environment variable, then ``security find-generic-password -s
 <service> -w``. The value is returned to the caller and never logged, printed or stored.
-Create a Keychain item yourself, e.g. ``security add-generic-password -s engine-anthropic -a "$USER" -w``.
+Create a Keychain item yourself, e.g. ``security add-generic-password -s media-engine-anthropic -a "$USER" -w``.
 """
 import os
 import subprocess

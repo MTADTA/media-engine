@@ -9,8 +9,13 @@ Two layers:
 1. Regex patterns for things that should never appear in a public repo: the original owner's
    names and handles, macOS user/volume paths, e-mail addresses, Mongo-style account IDs,
    Spotify IDs, and API-key/token shapes.
-2. A denylist of SHA-256 hashes of exact private tokens (account IDs, handles). Every word-like
-   token in every file is hashed and compared, so the private values never appear here.
+2. An optional denylist of SHA-256 hashes of exact private tokens. Every word-like token in
+   every file is hashed and compared. The public copy ships it empty: an unsalted hash of a
+   short value (a handle, a first name) can be recovered by guessing, so only long random
+   values such as account IDs belong here, and mine stay in the private copy.
+
+Outside a git checkout (for example a downloaded ZIP) the scan walks the folder and skips the
+same things .gitignore does: virtualenvs, caches, build output and per-brand data.
 
 Allowlist: docs/ORIGIN.md may name the original designer; noreply@anthropic.com (commit
 trailer) and example.com/.org/.test addresses are fine.
@@ -39,12 +44,28 @@ PATTERNS = [
     ('secret assignment', re.compile(r'(?i)\b(?:api[_-]?key|secret|token|password)\b["\']?\s*[:=]\s*["\'][A-Za-z0-9_\-./+=]{20,}["\']')),
     ('private key block', re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----')),
 ]
-# sha256(lowercased token) of exact private values; the values themselves are never stored.
-DENY_HASHES = set()   # kept in the private copy, not published
+# sha256(lowercased token) of exact private values. Empty in the public copy (see docstring).
+DENY_HASHES = set()
 TOKEN = re.compile(r'[A-Za-z0-9_.-]{6,64}')
 # (relative path, label) pairs that are allowed.
 ALLOW = {('docs/ORIGIN.md', 'owner name or handle')}
 SKIP_SUFFIXES = {'.mp4', '.mov', '.png', '.jpg', '.jpeg', '.webp', '.sqlite3', '.pyc'}
+# Used only when git is not available; mirrors .gitignore.
+SKIP_DIRS = {'.git', '.venv', 'venv', '__pycache__', 'build', 'dist', '.DS_Store'}
+
+
+def walk(root):
+    """Fallback file list for a tree that is not a git checkout."""
+    names = []
+    for p in root.rglob('*'):
+        rel = p.relative_to(root)
+        parts = rel.parts
+        if not p.is_file() or SKIP_DIRS & set(parts) or any(part.endswith('.egg-info') for part in parts):
+            continue
+        if len(parts) > 2 and parts[0] == 'brands' and parts[2] == 'data':
+            continue
+        names.append(str(rel))
+    return names
 
 
 def files(root=ROOT):
@@ -53,7 +74,7 @@ def files(root=ROOT):
                              cwd=root, capture_output=True, check=True).stdout
         names = [n for n in out.decode().split('\0') if n]
     except (OSError, subprocess.CalledProcessError):
-        names = [str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and '.git' not in p.parts]
+        names = walk(root)
     return sorted(root/n for n in names)
 
 

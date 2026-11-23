@@ -1,6 +1,7 @@
 """The repo itself must be clean, and the checker must catch what it claims to."""
 import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,17 @@ class CheckCleanTests(unittest.TestCase):
         for label, text in samples.items():
             found = [f[2] for f in cc.scan_text('x.py', text)]
             self.assertIn(label, found, label)
+
+    def test_fallback_walk_skips_what_gitignore_skips(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            keep = ['README.md', 'src/pkg/a.py', 'brands/demo/brand.json', 'brands/demo/inbox/x.json']
+            skip = ['.venv/bin/activate', '.git/config', 'src/pkg/__pycache__/a.pyc', 'pkg.egg-info/PKG-INFO',
+                    'build/lib/a.py', 'dist/a.whl', 'brands/demo/data/items.json']
+            for name in keep + skip:
+                (root/name).parent.mkdir(parents=True, exist_ok=True)
+                (root/name).write_text('x')
+            self.assertEqual(sorted(Path(n).as_posix() for n in cc.walk(root)), sorted(keep))
 
     def test_allows_safe_addresses_and_origin_line(self):
         self.assertEqual(cc.scan_text('x.md', 'noreply' + '@anthropic.com and a@example.com'), [])

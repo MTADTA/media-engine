@@ -1,3 +1,4 @@
 # Origin
 
-Extracted from a private system Jordan Reinecke designed; the code was largely AI-written under their direction.
+I (Jordan Reinecke) designed the private system this was extracted from. I design, direct, test and
+decide what ships; AI coding agents wrote most of the code.

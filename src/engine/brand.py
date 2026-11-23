@@ -1,6 +1,6 @@
 """Brand configuration and per-brand data directories.
 
-Layout (``home`` defaults to $<PRODUCT>_HOME (ENGINE_HOME), else the current directory)::
+Layout (``home`` defaults to $<PRODUCT>_HOME (MEDIA_ENGINE_HOME), else the current directory)::
 
     <home>/brands/<slug>/brand.json   configuration (committed)
     <home>/brands/<slug>/inbox/       source media + optional JSON sidecars
