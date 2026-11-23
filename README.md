@@ -16,6 +16,18 @@ It is built around two promises:
 
 The core is Python ≥ 3.10, standard library only. The Claude adapter is an optional extra.
 
+**How it was made.** I design, direct, test and decide what ships; AI coding agents write most of
+the code. This repository is a small public extraction of a private system I run for my own
+channels. It was ported in one sitting, which is why the history is short. The private system,
+its data and its accounts are not here.
+
+**What you need to supply.** Nothing for the demo: two fictional brands ship with it and every
+route is a dry run. To post for real you need your own Zernio account and API key; for Claude-written
+captions, your own Anthropic API key. No keys, account IDs or real media are included.
+
+This project is independent. It is not affiliated with or endorsed by Zernio, Anthropic, Instagram,
+TikTok, YouTube or any other company whose service it mentions.
+
 ## Architecture
 
 ```mermaid
@@ -113,8 +125,11 @@ python3 -m unittest discover -s tests -t .
 python3 scripts/check_clean.py     # fails on private identifiers, local paths, key-like strings
 ```
 
-The tests never touch the network: `urllib`, socket connections and the Zernio transport
-are patched to fail. The review-server tests use an ephemeral loopback port.
+The suite is 119 unit tests (standard-library `unittest`), and a GitHub Actions workflow runs both
+commands on Python 3.10, 3.12 and 3.13. The tests never touch the network: `urllib`, socket
+connections and the Zernio transport are patched to fail. The review-server tests use an ephemeral
+loopback port. The live Zernio and Anthropic paths are covered only against scripted fakes; the
+suite does not exercise the real services.
 
 ## What's not included, and why
 
