@@ -71,4 +71,4 @@ class KeyTests(unittest.TestCase):
         for result in (subprocess.CompletedProcess([], 44, '', ''), subprocess.CompletedProcess([], 0, 'two words', '')):
             with self.assertRaises(keys.KeyUnavailable):
                 keys.get_key('X_KEY', 'svc', runner=lambda a, r=result, **k: r, env={})
-        self.assertEqual(keys.service_name('anthropic'), 'media-engine-anthropic')
+        self.assertEqual(keys.service_name('anthropic'), 'noslop-anthropic')

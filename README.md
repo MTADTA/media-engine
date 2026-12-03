@@ -1,6 +1,18 @@
-# media-engine: a multi-brand media engine
+# NoSlop — share your story. Keep your voice.
 
-`media-engine` takes short-form media from an inbox to scheduled posts and back again, for any
+NoSlop helps people focus on sharing their story, with less editing and marketing administration.
+It combines a portable marketing skill for any brand with a local review dashboard and media engine.
+
+**[Start here](docs/ONBOARDING.md)** · **[Get the skill](https://github.com/MTADTA/media-engine/releases/tag/v0.2.0)** · **[Read the skill](skills/noslop-marketing/SKILL.md)**
+
+The skill covers brand onboarding, research routines, hook experiments, Instagram Trial Reels,
+TikTok adaptation, review and measured learning. The Python engine below implements the local
+media pipeline. Account connections, native Trial delivery, rendering, automated analytics and
+hosted team accounts require separate tools/setup; see the [capability table](docs/ONBOARDING.md#what-works-where).
+
+
+
+`noslop` takes short-form media from an inbox to scheduled posts and back again, for any
 number of **artists and brands** side by side:
 
 **ingest → caption → plan → review → publish → measure → recycle**
@@ -14,7 +26,7 @@ It is built around two promises:
    (media bytes, caption words, platforms, time). Change one word and the Yes no longer counts.
 
 The core is Python ≥ 3.10, standard library only. The Claude adapter is an optional extra. The
-command is `media-engine`; the import package is `engine`.
+command is `noslop`; the import package is `engine`.
 
 **How it was made.** I design, direct, test and decide what ships; AI coding agents write most of
 the code. This repository is a small public extraction of a private system I run for the
@@ -82,31 +94,31 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -e .                    # stdlib only; add '.[anthropic]' for Claude
 python3 scripts/make_demo_media.py  # optional: 3 s 9:16 test clips (needs ffmpeg)
 
-media-engine brands
-media-engine ingest  --brand demo-artist          # index inbox + draft captions (fake model)
-media-engine plan    --brand demo-artist          # suggest times in the brand's timezone
-media-engine review  --brand demo-artist          # open the printed 127.0.0.1 URL; Yes / Change / No
-media-engine publish --brand demo-artist          # dry run: writes data/dry-run/*.json, sends nothing
-media-engine hold    --brand demo-artist          # posting_held: true (the default)
-media-engine metrics --brand demo-artist add --platform instagram --item <id> \
+noslop brands
+noslop ingest  --brand demo-artist          # index inbox + draft captions (fake model)
+noslop plan    --brand demo-artist          # suggest times in the brand's timezone
+noslop review  --brand demo-artist          # open the printed 127.0.0.1 URL; Yes / Change / No
+noslop publish --brand demo-artist          # dry run: writes data/dry-run/*.json, sends nothing
+noslop hold    --brand demo-artist          # posting_held: true (the default)
+noslop metrics --brand demo-artist add --platform instagram --item <id> \
                      --published 2026-11-20T01:30:00Z --read-at 2026-11-23T01:30:00Z --views 1200 --shares 14
-media-engine metrics --brand demo-artist report   # winner labels
-media-engine taste   --brand demo-artist          # data/taste-guide.md
-media-engine recycle --brand demo-artist --item <id>
+noslop metrics --brand demo-artist report   # winner labels
+noslop taste   --brand demo-artist          # data/taste-guide.md
+noslop recycle --brand demo-artist --item <id>
 ```
 
 Without `pip install`, run any command as `PYTHONPATH=src python3 -m engine ...`.
-Set `MEDIA_ENGINE_HOME` (or `--home`) to keep brands somewhere else.
+Set `NOSLOP_HOME` (or `--home`) to keep brands somewhere else.
 
 ### Going live (deliberately awkward)
 
 1. Set `caps` above 0 for the platform in `brand.json`.
 2. Route the platform to Zernio and add the account ID:
    `"publisher": {"routes": {"instagram": "zernio"}, "zernio": {"accounts": {"instagram": "<id>"}}}`.
-3. Provide the key as `ZERNIO_API_KEY`, or in the macOS Keychain item `media-engine-zernio`.
+3. Provide the key as `ZERNIO_API_KEY`, or in the macOS Keychain item `noslop-zernio`.
    Keys are never written to files.
-4. `media-engine hold --brand <slug> clear --reason "<who said go, and why>"`.
-5. `media-engine publish --brand <slug> --live`.
+4. `noslop hold --brand <slug> clear --reason "<who said go, and why>"`.
+5. `noslop publish --brand <slug> --live`.
 
 Before any request, `ZernioPublisher.submit` checks `live=True`, the hold, breakers, the daily
 cap, and the approval (re-hashing the media). Then it reserves a ledger attempt. A timeout is
@@ -115,7 +127,7 @@ recorded as `unknown` and blocks retries until it is reconciled.
 ### Using Claude for captions
 
 Set `"model": {"provider": "anthropic", "id": "claude-sonnet-5-5"}` in `brand.json`, install
-`.[anthropic]`, and provide `ANTHROPIC_API_KEY` (or Keychain item `media-engine-anthropic`).
+`.[anthropic]`, and provide `ANTHROPIC_API_KEY` (or Keychain item `noslop-anthropic`).
 Requests opt into server-side refusal fallbacks. The adapter has only been run against scripted
 fakes, never the real service, and the minimum SDK version in `pyproject.toml` is an untested guess.
 
@@ -126,9 +138,7 @@ python3 -m unittest discover -s tests -t .
 python3 scripts/check_clean.py     # fails on private identifiers, local paths, key-like strings
 ```
 
-The suite is 120 unit tests (standard-library `unittest`). I have run it on macOS with Python 3.11
-and 3.15. A GitHub Actions workflow is set up to run both commands on Linux with Python 3.10 to
-3.13; it had not run yet when this was written. Both commands also work in a downloaded ZIP with no
+The suite uses standard-library `unittest`. GitHub Actions is configured for Python 3.10–3.13. Local validation details are recorded in the release notes. Both commands also work in a downloaded ZIP with no
 git: the checker then skips the virtualenv, caches, build output and per-brand data itself. The tests never touch the network: `urllib`, socket
 connections and the Zernio transport are patched to fail. The review-server tests use an ephemeral
 loopback port. The live Zernio and Anthropic paths are covered only against scripted fakes; the
@@ -142,7 +152,7 @@ suite does not exercise the real services.
 | Buffer and other publisher adapters | v0 ships one clean API route (Zernio) plus dry run. Adapters can be added behind the `Publisher` protocol. |
 | Automated engagement (likes, comments, DMs) | Same ToS risk, and it is not something to automate on someone else's account. |
 | Metrics pulled from platform APIs | v0 records reads you enter (or import) by hand. API ingestion is per-platform work for v1. |
-| The private engine's Bayesian time-slot model and trial-reel policies | Tuned to one account's history. v0 keeps the hard rules (windows, caps, spacing, DST) and drops the single-account statistics. |
+| Account-tuned time-slot statistics and automated Trial delivery | Tuned to one account's history. The public skill includes Trial research and review guidance; the engine keeps windows, caps, spacing and DST without single-account statistics or a Trial publisher. |
 | Rendering, editing and on-screen text | Separate tools; the engine starts from finished media. |
 | Multi-user auth | The review server is a single-user loopback tool. Hosting it for a team needs real auth first. |
 

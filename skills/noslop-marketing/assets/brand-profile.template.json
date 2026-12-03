@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "brand": {"slug": "my-brand", "name": "My Brand", "kind": "brand", "website": "", "timezone": "UTC"},
+  "story": {"what_we_do": "", "why_it_matters": "", "current_chapter": "", "verified_facts": []},
+  "audience": {"who": "", "desired_action": "", "success_measure": ""},
+  "voice": {"notes": [], "avoid": [], "examples": []},
+  "channels": [],
+  "assets": [],
+  "capacity": {"posts_per_week": null, "review_owner": ""},
+  "connections": [],
+  "routines": {"daily": "Check ready supply and due results", "weekly": "Research, test, learn", "monthly": "Review outcomes and workload", "scheduled": false},
+  "publishing": {"mode": "dry_run", "requires_exact_approval": true}
+}

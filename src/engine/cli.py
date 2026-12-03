@@ -16,6 +16,28 @@ def _print(value):
     print(json.dumps(value, indent=2, default=str))
 
 
+def cmd_init(args):
+    slug = brand_mod.check_slug(args.brand)
+    root = brand_mod.home(args.home)/'brands'/slug
+    platforms = list(dict.fromkeys(args.platform or ['instagram', 'tiktok', 'youtube']))
+    config = {
+        'slug': slug, 'name': args.name or slug, 'kind': args.kind,
+        'timezone': args.timezone, 'handles': {}, 'platforms': platforms,
+        'content_types': ['story', 'behind_the_scenes', 'demonstration'],
+        'caps': {platform: 0 for platform in platforms},
+        'voice': {'notes': [], 'avoid': []},
+        'publisher': {'default': 'dry_run'}, 'model': {'provider': 'fake'},
+    }
+    brand_mod.from_dict(config, root)  # validate everything before creating files
+    if root.exists():
+        raise ValueError('Brand folder already exists; nothing overwritten: '+slug)
+    root.mkdir(parents=True, exist_ok=False)
+    (root/'inbox').mkdir()
+    (root/'brand.json').write_text(json.dumps(config, indent=2)+'\n')
+    _print({'brand': slug, 'config': str(root/'brand.json'), 'mode': 'dry_run',
+            'next': 'Add media and factual JSON sidecars to inbox, then ingest and plan.'})
+
+
 def cmd_brands(args):
     _print(brand_mod.list_brands(args.home))
 
@@ -127,6 +149,13 @@ def build_parser():
     p.add_argument('--version', action='version', version=f'{PRODUCT_NAME} {__version__}')
     p.add_argument('--home', help=f'Folder holding brands/ (default: ${brand_mod.HOME_ENV} or the current folder)')
     sub = p.add_subparsers(dest='command', required=True)
+    init = sub.add_parser('init', help='Create a new brand with zero caps and dry-run routes')
+    init.add_argument('--brand', required=True)
+    init.add_argument('--name')
+    init.add_argument('--kind', default='brand')
+    init.add_argument('--timezone', default='UTC')
+    init.add_argument('--platform', action='append', choices=brand_mod.PLATFORMS)
+    init.set_defaults(func=cmd_init)
 
     def with_brand(name, func, help_text):
         s = sub.add_parser(name, help=help_text)

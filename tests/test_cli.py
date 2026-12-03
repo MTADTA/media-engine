@@ -14,6 +14,30 @@ class CliTests(HomeCase):
             code = cli.main(['--home', str(self.home), *argv])
         return code, out.getvalue(), err.getvalue()
 
+    def test_init_is_usable_and_cannot_overwrite_brand(self):
+        code, out, _ = self.run_cli('init', '--brand', 'community', '--name', 'Community',
+                                    '--timezone', 'America/New_York', '--platform', 'instagram')
+        self.assertEqual(code, 0)
+        b = brand_mod.load('community', self.home)
+        self.assertEqual(b.name, 'Community')
+        self.assertEqual(b.platforms, ('instagram',))
+        self.assertEqual(b.cap('instagram'), 0)
+        self.assertEqual(b.route('instagram'), 'dry_run')
+        self.assertTrue(b.inbox.is_dir())
+        code, out, _ = self.run_cli('hold', '--brand', 'community')
+        self.assertTrue(json.loads(out)['posting_held'])
+        before = (b.root/'brand.json').read_bytes()
+        code, _, err = self.run_cli('init', '--brand', 'community', '--name', 'Changed')
+        self.assertEqual(code, 1)
+        self.assertIn('nothing overwritten', err)
+        self.assertEqual((b.root/'brand.json').read_bytes(), before)
+
+    def test_init_invalid_input_creates_nothing(self):
+        for args in (('--brand', '../escape'), ('--brand', 'bad-zone', '--timezone', 'Invalid/Zone')):
+            code, _, _ = self.run_cli('init', *args)
+            self.assertEqual(code, 1)
+        self.assertFalse((self.home/'brands'/'bad-zone').exists())
+
     def test_end_to_end_dry_run(self):
         b = self.make_brand('a')
         self.add_sidecar(b, 'x', title='X')

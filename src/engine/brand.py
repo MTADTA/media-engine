@@ -1,6 +1,6 @@
 """Brand configuration and per-brand data directories.
 
-Layout (``home`` defaults to $<PRODUCT>_HOME (MEDIA_ENGINE_HOME), else the current directory)::
+Layout (``home`` defaults to $<PRODUCT>_HOME (NOSLOP_HOME), else the current directory)::
 
     <home>/brands/<slug>/brand.json   configuration (committed)
     <home>/brands/<slug>/inbox/       source media + optional JSON sidecars
@@ -33,7 +33,7 @@ class BrandError(ValueError):
 
 
 def home(path=None):
-    return Path(path or os.environ.get(HOME_ENV) or Path.cwd()).resolve()
+    return Path(path or os.environ.get(HOME_ENV) or os.environ.get('MEDIA_ENGINE_HOME') or Path.cwd()).resolve()
 
 
 def check_slug(slug):

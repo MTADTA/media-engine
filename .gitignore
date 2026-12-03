@@ -9,3 +9,6 @@ brands/*/data/
 # Generated demo clips (scripts/make_demo_media.py)
 brands/*/inbox/*.mp4
 .DS_Store
+
+# Rich brand onboarding profiles stay private.
+brands/*/brand-profile.json
