@@ -134,13 +134,12 @@ function HomePage() {
                 href="https://grytrunclub.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GRYT Run Club × Lovable Music Tech Hackathon Winner (opens grytrunclub.com)"
+                aria-label="GRYT Run Club × Lovable · Music Tech Hackathon Winner (opens grytrunclub.com)"
                 className="inline-flex items-center gap-2 rounded border border-community-ink/20 bg-community px-3 py-2 text-xs font-medium text-community-ink transition-colors hover:border-community-ink/50"
               >
-                <img src="/logos/gryt-bear.png" alt="" width={14} height={16} className="h-4 w-auto" />
-                <span aria-hidden="true">×</span>
+                <img src="/logos/gryt-bear.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
                 <img src="/logos/lovable.svg" alt="" width={16} height={16} className="h-4 w-4" />
-                <span>Music Tech Hackathon Winner</span>
+                <span>GRYT Run Club × Lovable · Music Tech Hackathon Winner</span>
               </a>
               <a
                 href="https://grytphilly.com"
