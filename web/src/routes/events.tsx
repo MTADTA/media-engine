@@ -93,7 +93,11 @@ function EventsPage() {
           Find your next community moment.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          NoSlop won the GRYT × Lovable hackathon. Keep up with the people who brought it together,
+          NoSlop won the{" "}
+          <a href="https://grytphilly.com" target="_blank" rel="noreferrer" className="underline">
+            GRYT × Lovable hackathon
+          </a>
+          . Keep up with the people who brought it together,
           using their official calendars and announcements.
         </p>
         <section className="mt-8 border-y border-border py-6" aria-labelledby="calendars-heading">

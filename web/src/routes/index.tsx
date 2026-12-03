@@ -130,12 +130,18 @@ function HomePage() {
               your channels. You choose what earns a Yes.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded border border-community-ink/20 bg-community px-3 py-2 text-xs font-medium text-community-ink">
-                <img src="/logos/gryt-bear.png" alt="GRYT" width={14} height={16} className="h-4 w-auto" />
+              <a
+                href="https://grytrunclub.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GRYT Run Club × Lovable Music Tech Hackathon Winner (opens grytrunclub.com)"
+                className="inline-flex items-center gap-2 rounded border border-community-ink/20 bg-community px-3 py-2 text-xs font-medium text-community-ink transition-colors hover:border-community-ink/50"
+              >
+                <img src="/logos/gryt-bear.png" alt="" width={14} height={16} className="h-4 w-auto" />
                 <span aria-hidden="true">×</span>
-                <img src="/logos/lovable.svg" alt="Lovable" width={16} height={16} className="h-4 w-4" />
-                <span>Hackathon Winner</span>
-              </span>
+                <img src="/logos/lovable.svg" alt="" width={16} height={16} className="h-4 w-4" />
+                <span>Music Tech Hackathon Winner</span>
+              </a>
               <a href="#community" className="nav-link text-xs underline">
                 Born at Shake & Ship
               </a>
@@ -393,7 +399,11 @@ function HomePage() {
             <p className="label-mono text-community-ink">Born at Shake & Ship</p>
             <h2 className="section-title">Keep making. Meet your people.</h2>
             <p className="section-copy">
-              NoSlop won the GRYT × Lovable hackathon. Follow the organizers for what comes next:
+              NoSlop won the{" "}
+              <a href="https://grytphilly.com" target="_blank" rel="noreferrer" className="underline">
+                GRYT × Lovable hackathon
+              </a>
+              . Follow the organizers for what comes next:
               Lovable’s worldwide builder calendar and GRYT’s runs and community events are separate
               calendars.
             </p>
