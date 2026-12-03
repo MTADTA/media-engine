@@ -6,7 +6,6 @@ import {
   Download,
   Check,
   Lock,
-  Trophy,
   CornerUpLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -132,8 +131,10 @@ function HomePage() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded border border-community-ink/20 bg-community px-3 py-2 text-xs font-medium text-community-ink">
-                <Trophy className="h-4 w-4" aria-hidden="true" />
-                GRYT × Lovable · Hackathon Winner
+                <img src="/logos/gryt-bear.png" alt="GRYT" width={14} height={16} className="h-4 w-auto" />
+                <span aria-hidden="true">×</span>
+                <img src="/logos/lovable.svg" alt="Lovable" width={16} height={16} className="h-4 w-4" />
+                <span>Hackathon Winner</span>
               </span>
               <a href="#community" className="nav-link text-xs underline">
                 Born at Shake & Ship
