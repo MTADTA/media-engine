@@ -12,3 +12,5 @@ brands/*/inbox/*.mp4
 
 # Rich brand onboarding profiles stay private.
 brands/*/brand-profile.json
+
+release/

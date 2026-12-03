@@ -16,7 +16,7 @@ The skill includes brand intake, daily operational review, weekly research and h
 
 ## 2. Set up a private brand profile
 
-Use the landing page's **Set up your brand** flow, or copy `skills/noslop-marketing/assets/brand-profile.template.json` into your private workspace. Provide your real story, intended audience action, voice, available assets, channels, timezone and capacity. Any kind of brand can use this: a creator, artist, shop, community, service business or nonprofit.
+Use the [Set up your brand](https://noslop-marketing.lovable.app/start) flow, or copy `skills/noslop-marketing/assets/brand-profile.template.json` into your private workspace. Provide your real story, intended audience action, voice, available assets, channels, timezone and capacity. Any kind of brand can use this: a creator, artist, shop, community, service business or nonprofit.
 
 The browser wizard keeps answers in your browser and exports two files. `brand-profile.json` is the rich agent context; keep it private. `brand.json` is the optional Python engine's configuration. Neither contains credentials. Reset clears the saved wizard answers. The optional hosted-product waitlist is separate from onboarding.
 
