@@ -142,7 +142,12 @@ function HomePage() {
                 <img src="/logos/lovable.svg" alt="" width={16} height={16} className="h-4 w-4" />
                 <span>Music Tech Hackathon Winner</span>
               </a>
-              <a href="#community" className="nav-link text-xs underline">
+              <a
+                href="https://grytphilly.com"
+                target="_blank"
+                rel="noreferrer"
+                className="nav-link text-xs underline"
+              >
                 Born at Shake & Ship
               </a>
             </div>
