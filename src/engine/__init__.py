@@ -5,4 +5,4 @@ the Keychain service names derive from PRODUCT_NAME. The import package is ``eng
 """
 PRODUCT_NAME = 'noslop'
 PRODUCT_TITLE = 'NoSlop'
-__version__ = '0.2.0'
+__version__ = '0.3.0'

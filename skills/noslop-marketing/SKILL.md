@@ -15,6 +15,7 @@ Ask only for missing facts that change the next step; continue preparing indepen
 
 ## Choose the job
 
+- Brand/content audit or comparison to contemporaries: [brand audit](references/brand-audit.md).
 - New brand or first batch: [onboarding](references/onboarding.md).
 - Current platform research, weekly learning and experiment design: [research routines](references/research-routines.md).
 - Instagram discovery and Trial Reels: [Instagram](references/instagram-trials.md).

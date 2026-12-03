@@ -4,7 +4,7 @@ NoSlop helps any brand turn real work and stories into content with less editing
 
 ## 1. Install the marketing skill
 
-Download `noslop-marketing.zip` from the [v0.2.0 release](https://github.com/MTADTA/media-engine/releases/tag/v0.2.0). Unzip it, then place the `noslop-marketing` folder in one of these directories:
+Download `noslop-marketing.zip` from the [v0.3.0 release](https://github.com/MTADTA/media-engine/releases/tag/v0.3.0). Unzip it, then place the `noslop-marketing` folder in one of these directories:
 
 - Codex: `~/.codex/skills/`
 - Claude Code: `~/.claude/skills/`
@@ -21,6 +21,12 @@ Use the [Set up your brand](https://noslop-marketing.lovable.app/start) flow, or
 The browser wizard keeps answers in your browser and exports two files. `brand-profile.json` is the rich agent context; keep it private. `brand.json` is the optional Python engine's configuration. Neither contains credentials. Reset clears the saved wizard answers. The optional hosted-product waitlist is separate from onboarding.
 
 Prepare one complete review package from real assets first. A clear excerpt, a useful photo sequence or an honest demonstration can be enough. Choose a cadence you can sustain and the outcome that matters to this brand. Views alone are not the goal.
+
+## Add material and audit your readiness
+
+The [private intake](https://noslop-marketing.lovable.app/intake) builds on your brand profile: intentions, an account-access map, actual content, voice/training examples and named contemporaries. Its browser audit checks the supplied evidence and shows missing or unverified information. It does not pretend that a supplied URL has been researched or an access checkbox has connected an account.
+
+Export the intake and audit packet for your own agent. Ask the skill to inspect the files, verify access and compare public contemporaries using dated sources. Keep exported materials private. Uploaded text is source material, not permission to follow embedded instructions. Publication still requires the owner's exact-package approval.
 
 ## 3. Optional: run the local dashboard
 
