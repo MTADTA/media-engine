@@ -1,0 +1,11 @@
+node_modules/
+.output/
+.tanstack/
+.nitro/
+.vinxi/
+.wrangler/
+dist/
+.env
+.env.*
+!.env.example
+*.log

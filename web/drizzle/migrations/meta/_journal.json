@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796143543017,
+      "tag": "0000_create_waitlist_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796162704222,
+      "tag": "0001_optional_waitlist_role",
+      "breakpoints": true
+    }
+  ]
+}

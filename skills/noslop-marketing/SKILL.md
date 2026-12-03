@@ -19,6 +19,7 @@ Ask only for missing facts that change the next step; continue preparing indepen
 - New brand or first batch: [onboarding](references/onboarding.md).
 - Current platform research, weekly learning and experiment design: [research routines](references/research-routines.md).
 - Instagram discovery and Trial Reels: [Instagram](references/instagram-trials.md).
+- Instagram carousels and native TikTok photo posts: [carousels](references/carousels.md).
 - TikTok formats, openings, search relevance and sound: [TikTok](references/tiktok.md).
 - Local dashboard, publishing adapters and measurement: [engine handoff](references/engine-handoff.md).
 

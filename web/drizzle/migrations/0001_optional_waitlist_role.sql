@@ -1,0 +1,1 @@
+ALTER TABLE public.waitlist ALTER COLUMN role DROP NOT NULL;

@@ -4,7 +4,7 @@ NoSlop helps any brand turn real work and stories into content with less editing
 
 ## 1. Install the marketing skill
 
-Download `noslop-marketing.zip` from the [v0.3.0 release](https://github.com/MTADTA/media-engine/releases/tag/v0.3.0). Unzip it, then place the `noslop-marketing` folder in one of these directories:
+Download `noslop-marketing.zip` from the [v0.4.0 release](https://github.com/MTADTA/media-engine/releases/tag/v0.4.0). Unzip it, then place the `noslop-marketing` folder in one of these directories:
 
 - Codex: `~/.codex/skills/`
 - Claude Code: `~/.claude/skills/`

@@ -3,7 +3,7 @@
 NoSlop helps people focus on sharing their story, with less editing and marketing administration.
 It combines a portable marketing skill for any brand with a local review dashboard and media engine.
 
-**[Website & brand setup](https://noslop-marketing.lovable.app)** · **[Start here](docs/ONBOARDING.md)** · **[Get the skill](https://github.com/MTADTA/media-engine/releases/tag/v0.3.0)** · **[Read the skill](skills/noslop-marketing/SKILL.md)**
+**[Website & brand setup](https://noslop-marketing.lovable.app)** · **[Start here](docs/ONBOARDING.md)** · **[Get the skill](https://github.com/MTADTA/media-engine/releases/tag/v0.4.0)** · **[Read the skill](skills/noslop-marketing/SKILL.md)** · **[Web starter](web/README.md)**
 
 The skill covers brand onboarding, research routines, hook experiments, Instagram Trial Reels,
 TikTok adaptation, review and measured learning. The Python engine below implements the local
